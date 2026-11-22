@@ -1,0 +1,16 @@
+## backend /health
+{"status":"ok"}
+## frontend /health
+{"status":"ok"}
+## non-root check
+uid=1001(app) gid=1001(app) groups=1001(app)
+uid=1001(app) gid=1001(app) groups=1001(app)
+## images
+REPOSITORY     TAG       IMAGE ID       CREATED          SIZE
+frontend       1.0.0     b98738c36521   18 minutes ago   244MB
+frontend       latest    b98738c36521   18 minutes ago   244MB
+backend        1.0.0     4883bd4a606c   51 minutes ago   244MB
+backend        latest    4883bd4a606c   51 minutes ago   244MB
+kindest/node   <none>    c48c62eac5da   23 months ago    1.51GB
+kindest/node   v1.28.0   b7a4cad12c19   3 years ago      1.4GB
+hello-world    latest    5b3cc85e16e3   3 years ago      24.4kB
