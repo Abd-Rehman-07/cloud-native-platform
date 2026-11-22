@@ -1,0 +1,8 @@
+Description:	Ubuntu 24.04.1 LTS
+Docker version 27.4.0, build bde2b89
+Client Version: v1.37.2
+Kustomize Version: v5.8.1
+v4.3.2+g8346aaa
+Terraform v1.17.2
+on linux_amd64
+
