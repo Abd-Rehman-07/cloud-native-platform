@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cloud-Native Platform</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>Cloud-Native Platform</h1>
+    <p class="sub">A frontend and a backend, running as separate containers.</p>
+
+    <h2>Say hello to the backend</h2>
+    <form id="greet-form">
+      <input id="name" placeholder="Your name" maxlength="30" required>
+      <button type="submit">Send</button>
+    </form>
+    <p id="greeting" class="result" aria-live="polite"></p>
+
+    <h2>Who is answering?</h2>
+    <dl>
+      <dt>Frontend pod</dt><dd id="frontend-host">...</dd>
+      <dt>Backend pod</dt><dd id="backend-host">...</dd>
+      <dt>Backend uptime</dt><dd id="backend-uptime">...</dd>
+    </dl>
+  </main>
+  <script src="main.js"></script>
+</body>
+</html>

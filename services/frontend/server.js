@@ -1,29 +1,14 @@
-const express = require('express');
-const os = require('os');
+const { createApp } = require('./app');
 
-const app = express();
-const PORT = process.env.PORT || 3000;
+const PORT = Number(process.env.PORT) || 3000;
+const BACKEND_URL = process.env.BACKEND_URL || 'http://127.0.0.1:5000';
 
-app.get('/', (req, res) => {
-  res.send(`
-    <html>
-      <body style="font-family: sans-serif; max-width: 480px; margin: 4rem auto;">
-        <h1>Frontend service</h1>
-        <p>Running in container: <code>${os.hostname()}</code></p>
-        <p><a href="/health">/health</a> | <a href="/info">/info</a></p>
-      </body>
-    </html>
-  `);
+const server = createApp({ backendUrl: BACKEND_URL }).listen(PORT, '0.0.0.0', () => {
+  console.log(`frontend listening on ${PORT}, backend at ${BACKEND_URL}`);
 });
 
-app.get('/health', (req, res) => res.json({ status: 'ok' }));
-
-app.get('/info', (req, res) =>
-  res.json({
-    service: 'frontend',
-    version: process.env.APP_VERSION || '1.0.0',
-    hostname: os.hostname(),
-  })
-);
-
-app.listen(PORT, '0.0.0.0', () => console.log(`frontend listening on ${PORT}`));
+function shutdown() {
+  server.close(() => process.exit(0));
+}
+process.on('SIGTERM', shutdown);
+process.on('SIGINT', shutdown);
