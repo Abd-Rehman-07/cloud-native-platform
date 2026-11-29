@@ -1,20 +1,15 @@
-const express = require('express');
-const os = require('os');
+const { createApp } = require('./app');
 
-const app = express();
-const PORT = process.env.PORT || 5000;
+const PORT = Number(process.env.PORT) || 5000;
 
-app.get('/health', (req, res) => {
-  res.json({ status: 'ok' });
+const server = createApp().listen(PORT, '0.0.0.0', () => {
+  console.log(`backend listening on ${PORT}`);
 });
 
-app.get('/info', (req, res) => {
-  res.json({
-    service: 'backend',
-    version: process.env.APP_VERSION || '1.0.0',
-    hostname: os.hostname(),
-    uptimeSeconds: Math.round(process.uptime()),
-  });
-});
-
-app.listen(PORT, '0.0.0.0', () => console.log(`backend listening on ${PORT}`));
+// Docker and Kubernetes send SIGTERM when they want the container to stop.
+// Finish current requests, then exit cleanly.
+function shutdown() {
+  server.close(() => process.exit(0));
+}
+process.on('SIGTERM', shutdown);
+process.on('SIGINT', shutdown);
