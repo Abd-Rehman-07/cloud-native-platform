@@ -8,7 +8,7 @@ ENV NODE_ENV=production
 RUN addgroup -S -g 1001 app && adduser -S -u 1001 -G app app
 WORKDIR /app
 COPY --from=deps --chown=1001:1001 /app/node_modules ./node_modules
-COPY --chown=1001:1001 server.js package.json ./
+COPY --chown=1001:1001 package.json server.js app.js ./
 USER 1001
 EXPOSE 5000
 CMD ["node", "server.js"]
