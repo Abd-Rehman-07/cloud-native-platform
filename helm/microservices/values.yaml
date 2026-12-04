@@ -29,5 +29,5 @@ frontend:
       memory: 128Mi
 
 mtls:
-  enabled: false
+  enabled: true
   mode: STRICT
