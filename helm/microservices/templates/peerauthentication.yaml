@@ -1,0 +1,9 @@
+{{- if .Values.mtls.enabled }}
+apiVersion: security.istio.io/v1
+kind: PeerAuthentication
+metadata:
+  name: default
+spec:
+  mtls:
+    mode: {{ .Values.mtls.mode }}
+{{- end }}

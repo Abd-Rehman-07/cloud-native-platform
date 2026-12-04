@@ -1,0 +1,33 @@
+backend:
+  image:
+    repository: backend
+    tag: "1.1.0"
+    pullPolicy: IfNotPresent
+  replicas: 1
+  port: 5000
+  resources:
+    requests:
+      cpu: 50m
+      memory: 64Mi
+    limits:
+      cpu: 250m
+      memory: 128Mi
+
+frontend:
+  image:
+    repository: frontend
+    tag: "1.1.0"
+    pullPolicy: IfNotPresent
+  replicas: 1
+  port: 3000
+  resources:
+    requests:
+      cpu: 50m
+      memory: 64Mi
+    limits:
+      cpu: 250m
+      memory: 128Mi
+
+mtls:
+  enabled: false
+  mode: STRICT
