@@ -1,0 +1,37 @@
+## BEFORE strict mTLS: plaintext request from un-injected pod (expect HTTP 200)
+{"status":"ok"}
+HTTP status: 200
+pod "curl-test" deleted from legacy namespace
+
+## AFTER strict mTLS: same request from un-injected pod (expect connection reset)
+
+curl: (56) Recv failure: Connection reset by peer
+HTTP status: 000
+pod "curl-test" deleted from legacy namespace
+pod legacy/curl-test terminated (Error)
+
+## frontend -> backend inside the mesh (expect success)
+{"message":"Hello, Abdul!","servedBy":"backend-6d44d4d645-t49vs"}
+
+## istio control plane
+NAME                      READY   STATUS    RESTARTS   AGE
+istiod-85777d44b5-jnlsl   1/1     Running   0          12m
+
+## app pods (2/2 = app + sidecar)
+NAME                        READY   STATUS    RESTARTS   AGE
+backend-6d44d4d645-t49vs    2/2     Running   0          9m38s
+frontend-6b6d984599-7sz4f   2/2     Running   0          9m38s
+
+## namespace labels
+NAME            STATUS   AGE   LABELS
+microservices   Active   38m   istio-injection=enabled,kubernetes.io/metadata.name=microservices
+
+## strict mTLS policy
+NAME      MODE     AGE
+default   STRICT   116s
+
+## helm releases
+NAME         	NAMESPACE    	REVISION	UPDATED                                	STATUS  	CHART              	APP VERSION
+istio-base   	istio-system 	1       	2026-12-04 18:38:26.698837511 +0500 PKT	deployed	base-1.30.9        	1.30.9     
+istiod       	istio-system 	1       	2026-12-04 18:38:28.956102434 +0500 PKT	deployed	istiod-1.30.9      	1.30.9     
+microservices	microservices	2       	2026-12-04 18:49:24.371082088 +0500 PKT	deployed	microservices-0.1.0	1.1.0      
