@@ -9,3 +9,5 @@ build/
 .terraform/
 *.tfstate*
 *.tfvars
+*:Zone.Identifier
+*:Zone.Identifier
