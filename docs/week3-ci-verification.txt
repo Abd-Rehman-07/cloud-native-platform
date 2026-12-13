@@ -1,0 +1,5 @@
+## latest commit
+e2df80fb9e18295b7dc8f1ede969aee4daf21a0d ci: add GitHub Actions workflow to lint, test, build and push images to GHCR
+
+## image tags pulled from GHCR
+ghcr.io/abd-rehman-07/cloud-native-platform/backend   sha-e2df80f   sha256:35c6d7e5d3d9294d08a970c20e74d1c31c90f587d08d127bcb2b38d0267bbd17   35c6d7e5d3d9   10 hours ago    244MB
