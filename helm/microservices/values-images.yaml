@@ -1,0 +1,10 @@
+# Written by CI after every successful image build.
+# Argo CD deploys exactly what this file says.
+backend:
+  image:
+    repository: ghcr.io/abd-rehman-07/cloud-native-platform/backend
+    tag: "sha-1f0e8f3"
+frontend:
+  image:
+    repository: ghcr.io/abd-rehman-07/cloud-native-platform/frontend
+    tag: "sha-1f0e8f3"
