@@ -1,0 +1,10 @@
+apiVersion: configuration.konghq.com/v1
+kind: KongConsumer
+metadata:
+  name: student
+  namespace: microservices
+  annotations:
+    kubernetes.io/ingress.class: kong
+username: student
+credentials:
+  - student-apikey

@@ -1,0 +1,42 @@
+## 1. No API key (expect 401)
+HTTP 401
+
+## 2. Wrong API key (expect 401)
+HTTP 401
+
+## 3. Valid key, 7 requests in one minute (expect five 200s, then 429)
+request 1: HTTP 200  X-RateLimit-Remaining-Minute: 4
+request 2: HTTP 200  X-RateLimit-Remaining-Minute: 3
+request 3: HTTP 200  X-RateLimit-Remaining-Minute: 2
+request 4: HTTP 200  X-RateLimit-Remaining-Minute: 1
+request 5: HTTP 200  X-RateLimit-Remaining-Minute: 0
+request 6: HTTP 429  X-RateLimit-Remaining-Minute: 0
+request 7: HTTP 429  X-RateLimit-Remaining-Minute: 0
+
+## kong pods (2/2 = app + istio sidecar)
+NAME                               READY   STATUS    RESTARTS   AGE
+kong-controller-76b96c895c-p78hh   2/2     Running   0          13h
+kong-gateway-7778b48867-57rtz      2/2     Running   0          13h
+
+## gateway resources
+NAME                                                   PLUGIN-TYPE     AGE   PROGRAMMED
+kongplugin.configuration.konghq.com/key-auth           key-auth        10h   
+kongplugin.configuration.konghq.com/rate-limit-5-min   rate-limiting   10h   
+
+NAME                                            USERNAME   AGE   PROGRAMMED
+kongconsumer.configuration.konghq.com/student   student    10h   True
+
+NAME                                 CLASS   HOSTS   ADDRESS   PORTS   AGE
+ingress.networking.k8s.io/frontend   kong    *                 80      10h
+
+## app pods
+NAME                       READY   STATUS    RESTARTS   AGE
+backend-549fb78d57-894kv   2/2     Running   0          4h46m
+frontend-f58f94867-w2sng   2/2     Running   0          4h46m
+
+## helm releases
+NAME         	NAMESPACE    	REVISION	UPDATED                                	STATUS  	CHART              	APP VERSION
+istio-base   	istio-system 	1       	2026-12-04 18:38:26.698837511 +0500 PKT	deployed	base-1.30.9        	1.30.9     
+istiod       	istio-system 	1       	2026-12-04 18:38:28.956102434 +0500 PKT	deployed	istiod-1.30.9      	1.30.9     
+kong         	kong         	1       	2026-12-13 10:45:25.205004643 +0500 PKT	deployed	ingress-0.24.0     	3.9        
+microservices	microservices	3       	2026-12-13 10:42:26.480844505 +0500 PKT	deployed	microservices-0.1.0	1.1.0      
