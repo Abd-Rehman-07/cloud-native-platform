@@ -3,7 +3,7 @@ backend:
     repository: backend
     tag: "1.1.0"
     pullPolicy: IfNotPresent
-  replicas: 1
+  replicas: 2
   port: 5000
   resources:
     requests:
