@@ -1,0 +1,25 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: microservices
+  namespace: argocd
+  annotations:
+    notifications.argoproj.io/subscribe.on-sync-failed.slack-webhook: ""
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/Abd-Rehman-07/cloud-native-platform.git
+    targetRevision: main
+    path: helm/microservices
+    helm:
+      releaseName: microservices
+      valueFiles:
+        - values.yaml
+        - values-images.yaml
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: microservices
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
